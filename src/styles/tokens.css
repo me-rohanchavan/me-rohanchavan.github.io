@@ -1,0 +1,75 @@
+/* =========================================================
+   tokens.css — Design Tokens & Theme Palettes
+   ========================================================= */
+
+:root,
+[data-theme="light"] {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Colors — Light Theme (Blueprint paper) */
+  --clr-bg: #f7f8f5;
+  --clr-surface: #ffffff;
+  --clr-surface-2: #f1f4f8;
+  --clr-border: #b7c4d6;
+  --clr-line: #0b3a6e; /* strong drawing line */
+  --clr-grid: rgba(11, 58, 110, 0.07);
+  --clr-grid-fine: rgba(11, 58, 110, 0.035);
+  --clr-text: #14213d;
+  --clr-text-muted: #475569;
+  --clr-label: #33507a; /* monospace labels */
+  --clr-accent: #0b3a6e;
+  --clr-accent-2: #1f5a9e;
+  --clr-accent-glow: transparent;
+  --clr-tag-bg: transparent;
+  --clr-tag-text: #0b3a6e;
+  --clr-timeline: #0b3a6e;
+  --clr-star: #b45309;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+
+  /* Spacing */
+  --sp-xs: 0.25rem;
+  --sp-sm: 0.5rem;
+  --sp-md: 1rem;
+  --sp-lg: 1.5rem;
+  --sp-xl: 2rem;
+  --sp-2xl: 3rem;
+  --sp-3xl: 4rem;
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 0;
+  --radius-pill: 2px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 0.3s;
+
+  /* Hero background: drawing paper (see theme-blueprint.css for the grid) */
+  --hero-grad: var(--clr-bg);
+}
+
+/* ── DARK THEME (Blueprint) ───────────────────────────── */
+[data-theme="dark"] {
+  --clr-bg: #0a2a4f;
+  --clr-surface: #082341;
+  --clr-surface-2: #0c3060;
+  --clr-border: rgba(232, 240, 250, 0.3);
+  --clr-line: #e8f0fa;
+  --clr-grid: rgba(232, 240, 250, 0.1);
+  --clr-grid-fine: rgba(232, 240, 250, 0.045);
+  --clr-text: #f1f5fb;
+  --clr-text-muted: #c9d8ea;
+  --clr-label: #a9c1de;
+  --clr-accent: #e8f0fa;
+  --clr-accent-2: #a9c1de;
+  --clr-accent-glow: transparent;
+  --clr-tag-bg: transparent;
+  --clr-tag-text: #e8f0fa;
+  --clr-timeline: #e8f0fa;
+  --clr-star: #fbbf24;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+}

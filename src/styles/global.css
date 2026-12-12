@@ -1,0 +1,30 @@
+/* =========================================================
+   global.css — Main Modular Stylesheet Barrel
+   Clean Architecture CSS System (All sub-modules <= 300 lines)
+   ========================================================= */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./animations.css";
+
+/* Component Styles */
+@import "./components/hero.css";
+@import "./components/sections.css";
+@import "./components/timeline.css";
+@import "./components/skills.css";
+@import "./components/education-certs.css";
+@import "./components/projects.css";
+@import "./components/writing.css";
+@import "./components/footer.css";
+@import "./components/fab.css";
+@import "./components/nav.css";
+
+/* Visual theme (after components so it wins) */
+@import "./theme-blueprint.css";
+
+/* Document & Print Templates */
+@import "./templates/print.css";
+@import "./templates/pdf-professional.css";
+@import "./templates/pdf-components.css";
+@import "./templates/pdf-simple.css";

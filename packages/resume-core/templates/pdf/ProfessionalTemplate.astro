@@ -1,0 +1,290 @@
+---
+import { icons } from "../../pdfIcons";
+import type { ResumeData } from "../../schema";
+import { computeProofMarks } from "../../proofMarks";
+import PdfHeader from "./PdfHeader.astro";
+
+interface Props {
+  data: ResumeData;
+}
+
+const { data } = Astro.props;
+const proofMarks = computeProofMarks(data);
+const hasProof = (name: string) =>
+  (proofMarks[name.toLowerCase().trim()] || []).length > 0;
+---
+
+<div id="professional-resume-pdf">
+  <!-- 1. HEADER (Black BG) -->
+  <PdfHeader header={data.header} currentRole={data.experience?.[0]?.role} />
+
+  <!-- 2. SUMMARY (Centered with separators) -->
+  <div class="pdf-summary-wrap">
+    <div class="pdf-separator top">
+      <span class="pdf-diamond"></span>
+    </div>
+    <p class="pdf-summary-text">{data.summary}</p>
+    <div class="pdf-separator bottom">
+      <span class="pdf-diamond"></span>
+    </div>
+  </div>
+
+  <!-- 3. MAIN CONTENT (Two Columns) -->
+  <div class="pdf-body">
+    <!-- LEFT COLUMN (Experience, OS, Academic) -->
+    <div class="pdf-col-left">
+      <section class="pdf-section">
+        <h2 class="pdf-section-title">
+          <img src={icons.briefcase} alt="" class="pdf-section-icon" />
+          Work Experience
+        </h2>
+        {
+          data.experience?.map((job) => (
+            <div class="pdf-item">
+              <div class="pdf-item-header">
+                <span class="pdf-item-company">{job.company}</span>
+                <span class="pdf-item-loc">{job.location}</span>
+              </div>
+              <div class="pdf-item-sub">
+                <span class="pdf-item-role">{job.role}</span>
+                <span class="pdf-item-dates">
+                  {job.from} – {job.to}
+                </span>
+              </div>
+              <ul class="pdf-item-list">
+                {job.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      {
+        data.open_source_contributions && (
+          <section class="pdf-section">
+            <h2 class="pdf-section-title">
+              <img src={icons.star} alt="" class="pdf-section-icon" />
+              Open Source Contributions
+            </h2>
+            {data.open_source_contributions.map((p: any) => (
+              <div class="pdf-item pdf-os" style="margin-bottom: 5pt;">
+                <div class="pdf-os-name" style="font-size: 9pt;">
+                  {p.name} <span class="pdf-os-dates" style="font-weight: 500; font-size: 7.5pt; margin-left: 4pt;">· {p.tech.join(", ")}</span>
+                </div>
+                <ul class="pdf-item-list">
+                  <li>{p.description}</li>
+                  {p.url && <li class="pdf-os-url">{p.url}</li>}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        data.projects && (
+          <section class="pdf-section pdf-academic">
+            <h2 class="pdf-section-title">
+              <img src={icons.award} alt="" class="pdf-section-icon" />
+              Projects
+            </h2>
+            {data.projects.map((group: any) => (
+              <div>
+                <div class="pdf-item-sub" style="margin-bottom: 2pt;">
+                  <span class="pdf-item-role" style="font-size: 8pt; font-weight: 600;">{group.group}</span>
+                </div>
+                {group.items.map((p: any) => (
+                  <div class="pdf-item" style="margin-bottom: 5pt;">
+                    <div class="pdf-item-header">
+                      <span class="pdf-item-company" style="font-size: 9pt;">
+                        {p.name}
+                        {p.institution && <small style="font-weight: normal; color: #666;"> ({p.institution})</small>}
+                      </span>
+                      {(p.duration || p.url) && (
+                        <span class="pdf-item-dates" style="font-size: 7.5pt;">{p.duration || p.url}</span>
+                      )}
+                    </div>
+                    <div
+                      class="pdf-project-tech-line"
+                      style="font-weight: 600; font-size: 7.5pt; color: #555; margin-top: 1pt;"
+                    >
+                      <b>Tech Stack:</b> {p.tech.join(", ")}
+                    </div>
+                    <p
+                      class="pdf-project-desc-mini"
+                      style="margin-top: 1.5pt; font-size: 7.5pt; line-height: 1.25;"
+                    >
+                      {p.description}
+                    </p>
+                    {(p.repo || p.demo) && (
+                      <div class="pdf-project-desc-mini" style="margin-top: 1pt; font-size: 7.5pt; color: #1d4ed8;">
+                        {[p.repo && `Repo: ${p.repo}`, p.demo && `Demo: ${p.demo}`].filter(Boolean).join("  ·  ")}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        data.writing && (
+          <section class="pdf-section">
+            <h2 class="pdf-section-title">
+              <img src={icons.book} alt="" class="pdf-section-icon" />
+              Writing
+            </h2>
+            {data.writing.map((w: any) => (
+              <div class="pdf-item" style="margin-bottom: 4pt;">
+                <div class="pdf-item-header">
+                  <span class="pdf-item-company" style="font-size: 8.5pt;">{w.title}</span>
+                  <span class="pdf-item-dates" style="font-size: 7.5pt;">{w.date}</span>
+                </div>
+                <div class="pdf-project-desc-mini" style="margin-top: 1pt; font-size: 7pt; color: #1d4ed8;">
+                  {w.url}
+                </div>
+                {w.topics && (
+                  <div
+                    class="pdf-project-tech-line"
+                    style="font-size: 7pt; color: #555; margin-top: 1pt;"
+                  >
+                    {w.topics.join(", ")}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )
+      }
+    </div>
+
+    <!-- RIGHT COLUMN (Skills, Edu, Lang, Certs) -->
+    <div class="pdf-col-right">
+      {
+        data.certifications && (
+          <section class="pdf-section">
+            <h2 class="pdf-section-title">
+              <img src={icons.award} alt="" class="pdf-section-icon" />
+              Certification
+            </h2>
+            {data.certifications.map((c: any) => (
+              <div class="pdf-item" style="margin-bottom: 4.5pt;">
+                <div class="pdf-item-header">
+                  <span class="pdf-item-company" style="font-size: 8.5pt;">
+                    {c.name}
+                  </span>
+                  {c.year && <span class="pdf-item-dates" style="font-size: 7.5pt;">{c.year}</span>}
+                </div>
+                {c.issuer && (
+                  <div class="pdf-item-sub" style="margin-bottom: 1pt;">
+                    <span class="pdf-item-role" style="font-size: 7.5pt;">{c.issuer}</span>
+                  </div>
+                )}
+                {c.description && (
+                  <p
+                    class="pdf-project-desc-mini"
+                    style="margin-top: 1pt; font-size: 7.2pt; line-height: 1.2;"
+                  >
+                    {c.description}
+                  </p>
+                )}
+                {c.url && (
+                  <div style="font-size: 7pt; color: #1d4ed8; margin-top: 1pt;">
+                    {c.url.replace(/^https?:\/\/(www\.)?/, "")}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        data.skills && (
+          <section class="pdf-section">
+            <h2 class="pdf-section-title">
+              <img src={icons.tool} alt="" class="pdf-section-icon" />
+              Skills
+            </h2>
+            {data.skills.map((group: any) => (
+              <div class="pdf-skill-group">
+                <div class="pdf-skill-group-label">{group.group}</div>
+                {group.items[0] && typeof group.items[0] === "object" ? (
+                  <div class="pdf-skills-table">
+                    {group.items.map((skill: any) => (
+                      <div class="pdf-skill-row">
+                        <span class="pdf-skill-name">{skill.name}{hasProof(skill.name) && " ✓"}</span>
+                        <span class="pdf-skill-level">
+                          {skill.level > 85
+                            ? "Proficient"
+                            : skill.level > 70
+                              ? "Intermediate"
+                              : "Familiar"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="pdf-badges">
+                    {group.items.map((s: string) => (
+                      <span class="pdf-badge">{s}{hasProof(s) && " ✓"}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )
+      }
+
+      <section class="pdf-section">
+        <h2 class="pdf-section-title">
+          <img src={icons.book} alt="" class="pdf-section-icon" />
+          Education
+        </h2>
+        {
+          data.education?.map((e) => (
+            <div class="pdf-item" style="margin-bottom: 4pt;">
+              <div class="pdf-item-header">
+                <span class="pdf-item-company" style="font-size: 8.5pt;">
+                  {e.institution}
+                </span>
+                <span class="pdf-item-dates" style="font-size: 7.5pt;">
+                  {[e.from, e.to].filter(Boolean).join(" – ")}
+                </span>
+              </div>
+              <div class="pdf-item-sub" style="margin-bottom: 0;">
+                <span class="pdf-item-role" style="font-size: 8pt;">
+                  {[e.degree, e.location].filter(Boolean).join(" · ")}
+                </span>
+              </div>
+            </div>
+          ))
+        }
+      </section>
+
+      {
+        data.languages && (
+          <section class="pdf-section">
+            <h2 class="pdf-section-title">
+              <img src={icons.globe} alt="" class="pdf-section-icon" />
+              Languages
+            </h2>
+            <div class="pdf-skills-table">
+              {data.languages.map((l: any) => (
+                <div class="pdf-skill-row">
+                  <span class="pdf-skill-name">{l.name}</span>
+                  <span class="pdf-skill-level">{l.level}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</div>

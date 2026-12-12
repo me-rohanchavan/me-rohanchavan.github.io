@@ -1,0 +1,397 @@
+---
+// Standalone page — no layout. Puppeteer screenshots this at 1200×630.
+//
+// Character source priority:
+//   1. public/og-character.svg  — user-supplied vector (best quality)
+//   2. public/og-character.png  — user-supplied raster (sketch or cutout)
+//   3. header.image (resume.yaml) or public/profile.jpeg — real photo with blue-tint CSS treatment
+//   4. none of the above        — initials circle if meta.ogInitials is true,
+//                                  otherwise no avatar column (text-only card)
+
+import fs from "node:fs";
+import { resumeData as data } from "../utils/data";
+const { header, summary, meta } = data;
+
+const tagline =
+  header.tagline ??
+  meta?.ogTitle ??
+  (summary ? summary.split(".")[0].trim() : "");
+const website = header.website?.replace(/^https?:\/\//, "") ?? "";
+const nameWords = (header.fullName ?? header.name).trim().split(/\s+/);
+
+// Resolve which character asset to use
+const hasSvg = fs.existsSync("./public/og-character.svg");
+const hasPng = fs.existsSync("./public/og-character.png");
+
+type CharacterMode = "svg" | "png" | "photo" | "initials" | "none";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/900.css";
+import "@fontsource/fira-code/500.css";
+
+const photoSrc = header.image || (fs.existsSync("./public/profile.jpeg") ? "/profile.jpeg" : "");
+const characterMode: CharacterMode = hasSvg
+  ? "svg"
+  : hasPng
+    ? "png"
+    : photoSrc
+      ? "photo"
+      : meta?.ogInitials
+        ? "initials"
+        : "none";
+const initials = nameWords.map((w) => w[0]?.toUpperCase() ?? "").join("").slice(0, 2);
+const characterSrc =
+  characterMode === "svg"
+    ? "/og-character.svg"
+    : characterMode === "png"
+      ? "/og-character.png"
+      : photoSrc;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1200" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: "Inter", system-ui, sans-serif;
+        background-color: #0a2a4f;
+        background-image:
+          linear-gradient(rgba(232, 240, 250, 0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(232, 240, 250, 0.1) 1px, transparent 1px),
+          linear-gradient(rgba(232, 240, 250, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(232, 240, 250, 0.045) 1px, transparent 1px);
+        background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+        display: flex;
+        align-items: stretch;
+        position: relative;
+      }
+
+      /* Drawing-sheet frame with corner ticks */
+      .sheet-frame {
+        position: absolute;
+        inset: 22px;
+        border: 1.5px solid rgba(232, 240, 250, 0.55);
+        pointer-events: none;
+      }
+
+      /* ── Avatar side ───────────────────────────────── */
+      .avatar-side {
+        position: relative;
+        width: 480px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Radial glow */
+      .avatar-side::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          transparent 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      /* ── SVG / extracted-PNG character (transparent bg) ── */
+      .character-free {
+        position: relative;
+        width: 430px;
+        height: 560px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .character-free img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+      }
+
+      /* ── Photo fallback (circle crop + tint) ── */
+      .avatar-wrap {
+        position: relative;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid rgba(232, 240, 250, 0.5);
+        box-shadow: none;
+      }
+
+      .avatar-initials {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #082341;
+        color: #e8f0fa;
+        font-size: 128px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .avatar-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        /*filter: contrast(1.08) saturate(1.2);*/
+      }
+
+      /* Blue tint overlay for photo mode */
+      .avatar-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          160deg,
+          rgba(10, 42, 79, 0.25) 0%,
+          rgba(10, 42, 79, 0.1) 60%,
+          transparent 100%
+        );
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      /* Decorative dashed ring */
+      .avatar-arc {
+        position: absolute;
+        width: 346px;
+        height: 346px;
+        border-radius: 50%;
+        border: 1px dashed rgba(232, 240, 250, 0.2);
+      }
+
+      /* ── Vertical Divider ───────────────────────────── */
+      .divider {
+        width: 2px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(232, 240, 250, 0.4) 30%,
+          rgba(232, 240, 250, 0.4) 70%,
+          transparent
+        );
+        align-self: stretch;
+        margin: 40px 0;
+      }
+
+      /* ── Horizontal Divider ─────────────────────────── */
+      .divider-horizontal {
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          #e8f0fa 0%,
+          rgba(232, 240, 250, 0.5) 60%,
+          transparent 100%
+        );
+        margin: 16px 0;
+        width: 100%;
+        max-width: 580px;
+        border-radius: 2px;
+        box-shadow: none;
+      }
+
+      /* ── Text side ─────────────────────────────────── */
+      .text-side {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 60px 0 56px;
+        gap: 8px;
+      }
+
+      /* No avatar: give the text the full card width */
+      .text-side.full {
+        padding: 0 96px;
+      }
+
+      .text-side.full .tagline,
+      .text-side.full .divider-horizontal {
+        max-width: 900px;
+      }
+
+      .name {
+        font-size: 100px;
+        font-weight: 900;
+        line-height: 0.95;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: none;
+      }
+
+      .name.compact {
+        font-size: 80px;
+      }
+
+      .title {
+        font-size: 52px;
+        font-weight: 500;
+        color: #a9c1de;
+        letter-spacing: -0.5px;
+        margin-top: 8px;
+      }
+
+      /* Tagline drawn as a dimension line: ◇── TEXT ──◇ */
+      .tagline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+        max-width: 600px;
+        color: #e8f0fa;
+      }
+
+      .tagline-text {
+        font-family: "Fira Code", monospace;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .dim-line {
+        flex: 1;
+        min-width: 20px;
+        border-top: 2px solid currentColor;
+      }
+
+      .dim-end {
+        width: 11px;
+        height: 11px;
+        border: 2px solid currentColor;
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+
+      .text-side.full .tagline {
+        max-width: 900px;
+      }
+
+      .website-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 44px;
+        border: 2px solid rgba(232, 240, 250, 0.8);
+        border-radius: 2px;
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 700;
+        width: fit-content;
+        background: transparent;
+        box-shadow: none;
+        letter-spacing: 0.5px;
+      }
+
+      .website-badge svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        color: #e8f0fa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet-frame" />
+    {
+      characterMode !== "none" && (
+        <>
+          <div class="avatar-side">
+            {(characterMode === "photo" || characterMode === "initials") && (
+              <div class="avatar-arc" />
+            )}
+
+            {characterMode === "initials" ? (
+              <div class="avatar-wrap avatar-initials">{initials}</div>
+            ) : characterMode === "photo" ? (
+              <div class="avatar-wrap">
+                <img src={characterSrc} alt={header.name} />
+              </div>
+            ) : (
+              <div class="character-free">
+                <img src={characterSrc} alt={header.name} />
+              </div>
+            )}
+          </div>
+
+          <div class="divider" />
+        </>
+      )
+    }
+
+    <!-- Text -->
+    <div class={`text-side${characterMode === "none" ? " full" : ""}`}>
+      <h1
+        class={`name${nameWords.length === 1 && header.name.length > 8 ? " compact" : ""}`}
+      >
+        {
+          nameWords.map((word: string) => (
+            <span style="display:block">{word}</span>
+          ))
+        }
+      </h1>
+      <p class="title">{header.title}</p>
+      {
+        tagline && (
+          <p class="tagline">
+            <span class="dim-end" />
+            <span class="dim-line" />
+            <span class="tagline-text">{tagline}</span>
+            <span class="dim-line" />
+            <span class="dim-end" />
+          </p>
+        )
+      }
+
+      {
+        website && (
+          <div class="website-badge">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10
+                     15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+            {website}
+          </div>
+        )
+      }
+    </div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.github
+Dockerfile
+.dockerignore
+
+# Source artwork (not needed for the build)
+design/

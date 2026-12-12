@@ -1,0 +1,151 @@
+# ============================================================
+#  resume.yaml — THE ONLY FILE YOU NEED TO EDIT
+# ============================================================
+#
+# _section_order controls the sequence of sections in generated
+# documents (DOCX). Add a new key here + data below to include
+# a new section with zero code changes.
+_section_order:
+  - header
+  - summary
+  - competencies
+  - skills
+  - experience
+  - education
+  - projects
+  - certifications
+
+_section_titles:
+  projects: "Engineering Projects"
+
+competencies:
+  - "Finite Element Analysis (FEA)"
+  - "Vehicle Dynamics & Suspension Modelling"
+  - "MATLAB / Simulink"
+  - "ANSYS Workbench"
+  - "CAD & GA Drawings"
+  - "HVAC Cooling-Load Assessment"
+  - "Sensor-Based Mechanisms"
+  - "Technical Reporting"
+
+meta:
+  title: "Rohan Chavan | Mechanical Engineer"
+  description: "Mechanical engineering graduate with a Postgraduate Diploma in Mechanical Engineering Design from the University of Manchester, experienced in precision 3D digital design, FEA, MATLAB/Simulink and CAD. Based in Manchester, UK, with the right to work in the UK."
+  keywords: "Mechanical Engineer, Mechanical Engineering Design, FEA, ANSYS, MATLAB, Simulink, SolidWorks, CAD, HVAC, Vehicle Dynamics, Manchester, Resume, Rohan Chavan"
+  ogTitle: "Rohan Chavan — Mechanical Engineer"
+  # Social-share image: show an initials circle when there is no photo (header.image).
+  # false → text-only card.
+  ogInitials: false
+
+header:
+  name: "Rohan Chavan"
+  fullName: "Rohan Chavan"
+  title: "Mechanical Engineer"
+  tagline: "Analysis · Design · Engineering Development"
+  email: "chavanrohan345@gmail.com"
+  phone: "+44 7353 844847 | +91 8779642860"
+
+summary: |
+  Mechanical engineering graduate holding a Postgraduate Diploma in Mechanical Engineering Design, with professional experience in precision 3D digital design. Proven project background spanning vehicle dynamics, regenerative dampers, structural analysis, HVAC cooling-load assessment, and sensor-based mechanisms. Skilled in ANSYS Workbench, MATLAB/Simulink, and CAD, backed by published research on low-energy office cooling. Seeking graduate and junior mechanical engineering roles in analysis, development, and engineering projects.
+
+experience:
+  - company: "makeO Toothsi"
+    role: "Design Engineer Trainee"
+    from: "Oct 2024"
+    to: "Feb 2025"
+    location: "India"
+    highlights:
+      - "Created and modified patient-specific 3D dental aligner models using Maestro3D and GeoMagic digital design suites."
+      - "Executed rigorous model quality checks, identified critical design anomalies, and ensured full compliance with clinical and manufacturability requirements."
+      - "Delivered high-volume production designs within strict turnaround windows while consistently maintaining sub-millimetre precision."
+      - "Collaborated with cross-functional technical teams to implement workflow optimisations and design refinements."
+
+education:
+  - institution: "University of Manchester"
+    degree: "Postgraduate Diploma in Mechanical Engineering Design"
+    location: "Manchester, United Kingdom"
+    to: "2026"
+  - institution: "SIES Graduate School of Technology"
+    degree: "BTech in Mechanical Engineering"
+    location: "India"
+    from: "2020"
+    to: "2024"
+
+projects:
+  - group: "Engineering Projects"
+    items:
+      - name: "Smart Energy Harvesting Suspensions for Vehicles"
+        institution: "University of Manchester"
+        duration: "PG Dissertation"
+        tech: ["MATLAB", "Simulink", "Bouc-Wen Model", "MR Dampers", "Vehicle Dynamics"]
+        description: "Developed a MATLAB/Simulink quarter-car model comparing passive, magnetorheological (MR) and regenerative MR suspensions, with a nonlinear modified Bouc-Wen damper coupled to a regenerative electrical circuit. Assessed body acceleration, suspension working space, dynamic tyre load and harvested energy across 5 mm and 10 mm bump inputs, reducing maximum suspension working space from 13.80 mm to ~5.0 mm under a 10 mm bump and quantifying theoretical energy generation (0.01599 J) alongside ride-comfort trade-offs."
+      - name: "Low Energy Cooling Technique for Office Space in Mumbai"
+        institution: "Co-authored Research Paper · IJNRD Vol. 9, Issue 5 (May 2024) · Ref: IJNRD2405048"
+        duration: "Published Research"
+        tech: ["Revit", "Cooling-Load Calculation", "VRF Systems", "Passive Cooling"]
+        description: "Evaluated thermal performance of a commercial office baseline against a Variable Refrigerant Flow (VRF) system combined with passive cooling measures, using Revit-based building simulation to test reflective window films, roller blinds and insulated partitions. Reduced the calculated cooling requirement from 16.22 to 12.08 tons (a 25.52% reduction in heat load) and demonstrated a 20.95% reduction in life-cycle running costs with an estimated six-year capital payback."
+      - name: "Automated Domestic Flood Barrier"
+        institution: "University of Manchester"
+        duration: "Group Design Project"
+        tech: ["FEA", "GA Drawings", "Hydrostatic Analysis", "Sensors"]
+        description: "Engineered an automated, sensor-activated flood barrier for standard domestic entryway dimensions. Produced complete General Arrangement (GA) and detailed manufacturing drawings, and executed hydrostatic pressure evaluations and FEA structural load analyses to establish factor of safety parameters."
+      - name: "Automatic Bumper Using Sensors"
+        institution: "SIES Graduate School of Technology"
+        duration: "Undergraduate Project"
+        tech: ["3D CAD", "Sensors", "Feasibility Analysis"]
+        description: "Designed a sensor-driven vehicle collision mitigation concept, generated 3D CAD assemblies, and performed mechanical feasibility checks."
+      - name: "Floating Solar Panel System"
+        institution: "SIES Graduate School of Technology"
+        duration: "Undergraduate Project"
+        tech: ["Solar Tracking", "Concept Design"]
+        description: "Conceptualised an adaptive floating solar structure with dynamic solar tracking to optimise power generation efficiency."
+
+skills:
+  - group: "Analysis & Simulation"
+    items:
+      - "ANSYS Workbench"
+      - "Finite Element Analysis (FEA)"
+      - "MATLAB"
+      - "Simulink"
+      - "Structural Calculations"
+      - "Dynamic System Modelling"
+  - group: "CAD & Drawings"
+    items:
+      - "SolidWorks"
+      - "AutoCAD"
+      - "Fusion 360"
+      - "3D Modelling"
+      - "General Arrangement (GA) Drawings"
+      - "Detailed Component Drawings"
+  - group: "Thermal & HVAC"
+    items:
+      - "Cooling-Load Assessment"
+      - "VRF System Comparison"
+      - "Passive Cooling Measures"
+      - "Energy-Cost Evaluation"
+  - group: "Engineering Development"
+    items:
+      - "Concept Evaluation"
+      - "Design Feasibility"
+      - "Prototype Planning"
+      - "Sensor Integration"
+      - "Technical Reporting"
+  - group: "Software & Tools"
+    items:
+      - "Python"
+      - "MATLAB"
+      - "Microsoft Excel"
+      - "Word"
+      - "PowerPoint"
+  - group: "Interests"
+    items:
+      - "Speedcubing"
+      - "Competitive Swimming"
+      - "Distance Running"
+
+certifications:
+  - name: "Python for Data Science / Programming"
+    issuer: "Cognitive Class"
+    skills:
+      - "Python"
+      - "Data Science"

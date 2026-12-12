@@ -1,0 +1,209 @@
+/* =========================================================
+   components/skills.css — Skills Grid & Interactive Filtering
+   ========================================================= */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-lg);
+}
+
+.skill-category__name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-md);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--clr-text);
+}
+
+.skill-level {
+  color: var(--clr-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.skill-bar {
+  height: 5px;
+  background: var(--clr-surface-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.skill-bar__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+  border-radius: var(--radius-pill);
+  transition: width 1s var(--ease);
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--clr-tag-bg);
+  color: var(--clr-tag-text);
+  border: 1px solid var(--clr-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-pill:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+  transform: translateY(-1px);
+}
+
+.skill-proof-marks {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-left: 0.35rem;
+}
+
+.skill-proof-mark {
+  display: inline-flex;
+  font-size: 0.78rem;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.skill-proof-mark:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* ── SKILL FILTERING & INTERACTION ────────────────────────── */
+[data-skill-filter] {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+[data-skill-filter]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--clr-accent-glow);
+}
+
+[data-skill-filter].active-filter {
+  background: var(--clr-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--clr-accent) !important;
+  box-shadow: 0 0 15px var(--clr-accent-glow);
+}
+
+/* Dimmed / Highlighted states during active filtering */
+.filter-engaged .timeline-item.dimmed,
+.filter-engaged .project-card.dimmed,
+.filter-engaged .cert-item.dimmed {
+  opacity: 0.22;
+  filter: grayscale(80%);
+  transform: scale(0.98);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.filter-engaged .timeline-item.highlighted,
+.filter-engaged .project-card.highlighted,
+.filter-engaged .cert-item.highlighted {
+  opacity: 1;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 20px var(--clr-accent-glow);
+  transform: scale(1.01);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.filter-engaged .timeline-highlight.highlight-text {
+  background: var(--clr-tag-bg);
+  border-left: 2px solid var(--clr-accent);
+  padding-left: 0.4rem;
+  border-radius: 2px;
+}
+
+/* Floating Filter Status Bar */
+.filter-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+  margin-bottom: var(--sp-lg);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px var(--clr-accent-glow);
+  animation: fadeIn 0.25s ease;
+}
+
+.filter-status-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-status-pill {
+  background: var(--clr-accent);
+  color: #fff;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.filter-clear-btn {
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-clear-btn:hover {
+  background: var(--clr-surface-2);
+  color: var(--clr-text);
+  border-color: var(--clr-accent);
+}

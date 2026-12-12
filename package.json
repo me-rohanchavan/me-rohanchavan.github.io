@@ -1,0 +1,44 @@
+{
+  "name": "Rohan Chavan | Resume",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "fetch-prs": "tsx scripts/fetch-github-prs.ts",
+    "build": "tsx scripts/fetch-github-prs.ts && astro build",
+    "preview": "astro preview",
+    "generate-pdf": "tsx scripts/generate-pdf.ts",
+    "generate-docx": "tsx scripts/generate-docx.ts",
+    "generate-og": "tsx scripts/generate-og.ts",
+    "generate-favicon": "tsx scripts/generate-favicon.ts",
+    "patch-meta": "tsx scripts/patch-meta.ts",
+    "validate-docs": "tsx scripts/validate-docs.ts",
+    "build:all": "npm run build && npm run generate-favicon && npm run generate-og && npm run generate-pdf && npm run generate-docx && npm run patch-meta && npm run validate-docs",
+    "format": "prettier --write .",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/eb-garamond": "^5.3.0",
+    "@fontsource/fira-code": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^6.1.5",
+    "docx": "^9.6.1",
+    "js-yaml": "^4.1.1",
+    "png-to-ico": "^3.0.1",
+    "prettier": "^3.8.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "@types/js-yaml": "^4.0.9",
+    "onnxruntime-node": "^1.24.3",
+    "puppeteer": "^24.40.0",
+    "replicate": "^1.4.0",
+    "tsx": "^4.21.0",
+    "wait-port": "^1.1.0"
+  }
+}
