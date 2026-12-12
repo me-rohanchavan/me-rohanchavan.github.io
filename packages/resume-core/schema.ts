@@ -72,6 +72,8 @@ export const academicProjectSchema = z.object({
   duration: z.string(),
   tech: z.array(z.string()),
   description: z.string(),
+  // Web card headline result: "value | label", e.g. "−25.52% | heat load"
+  metric: z.string().optional(),
   hide: z.boolean().optional(),
 });
 
@@ -82,7 +84,17 @@ export const personalProjectSchema = z.object({
   tech: z.array(z.string()),
   repo: z.string().optional().transform(urlFixer),
   demo: z.string().optional().transform(urlFixer),
+  metric: z.string().optional(),
   hide: z.boolean().optional(),
+});
+
+// Web page only — never rendered in the PDF/DOCX outputs.
+export const webSchema = z.object({
+  location: z.string().optional(),
+  intro: z.string().optional(),
+  titleBlock: z
+    .array(z.object({ label: z.string(), value: z.string() }))
+    .optional(),
 });
 
 export const writingItemSchema = z.object({
@@ -120,6 +132,7 @@ export const languageSchema = z.object({
 });
 
 export type MetaData = z.infer<typeof metaSchema>;
+export type WebData = z.infer<typeof webSchema>;
 export type HeaderData = z.infer<typeof headerSchema>;
 export type ExperienceData = z.infer<typeof experienceSchema>;
 export type ProjectData = z.infer<typeof projectSchema>;
@@ -148,6 +161,7 @@ export const resumeSchema = z
 
     meta: metaSchema.optional(),
     header: headerSchema,
+    web: webSchema.optional(),
     summary: z.string().optional(),
     experience: z.array(experienceSchema).optional(),
     open_source_contributions: z.array(projectSchema).optional(),

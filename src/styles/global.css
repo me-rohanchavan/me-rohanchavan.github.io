@@ -9,18 +9,9 @@
 @import "./animations.css";
 
 /* Component Styles */
-@import "./components/hero.css";
-@import "./components/sections.css";
-@import "./components/timeline.css";
-@import "./components/skills.css";
-@import "./components/education-certs.css";
-@import "./components/projects.css";
-@import "./components/writing.css";
-@import "./components/footer.css";
-@import "./components/fab.css";
-@import "./components/nav.css";
+@import "./components/toast.css";
 
-/* Visual theme (after components so it wins) */
+/* Blueprint web page */
 @import "./theme-blueprint.css";
 
 /* Document & Print Templates */

@@ -1,5 +1,5 @@
 ---
-import type { ExperienceData } from '../utils/schema';
+import type { ExperienceData } from "../utils/schema";
 
 interface Props {
   jobs: ExperienceData[];
@@ -8,35 +8,23 @@ interface Props {
 const { jobs } = Astro.props;
 ---
 
-<div class="timeline stagger">
-  {jobs.map((job, i) => (
-    <div class="timeline-item reveal">
-      <div class="timeline-line">
-        <div class="timeline-dot"></div>
-        {i < jobs.length - 1 && <div class="timeline-connector"></div>}
-      </div>
-      <div class="timeline-content">
-        <div class="timeline-header">
-          <div>
-            <div class="timeline-role">{job.role}</div>
-            <div class="timeline-company">{job.company}</div>
-            {job.note && <div class="timeline-note">{job.note}</div>}
-          </div>
-          <div class="timeline-meta">
-            <span class={`timeline-badge ${job.to.toLowerCase() === 'present' ? 'timeline-badge--present' : ''}`}>
-              {job.from} – {job.to}
-            </span>
-            {job.location && <span class="timeline-badge">{job.location}</span>}
-          </div>
-        </div>
-        {job.highlights && (
-          <ul class="timeline-highlights">
-            {job.highlights.map((h: string) => (
-              <li class="timeline-highlight">{h}</li>
-            ))}
+<div class="bp-rows">
+  {jobs.map((job) => (
+    <article class="bp-row">
+      <p class="bp-row__when">
+        {job.from.toUpperCase()} — {job.to.toUpperCase()}
+        {job.location && <><br />{job.location.toUpperCase()}</>}
+      </p>
+      <div class="bp-row__body">
+        <h3 class="bp-row__title">{job.role}</h3>
+        <p class="bp-row__sub">{job.company}</p>
+        {job.note && <p class="bp-row__note">{job.note}</p>}
+        {job.highlights.length > 0 && (
+          <ul class="bp-list">
+            {job.highlights.map((h) => <li>{h}</li>)}
           </ul>
         )}
       </div>
-    </div>
+    </article>
   ))}
 </div>

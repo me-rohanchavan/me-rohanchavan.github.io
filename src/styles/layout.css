@@ -1,5 +1,5 @@
 /* =========================================================
-   layout.css — Root Resume Layout & Responsive Breakpoints
+   layout.css — Root wrapper (page layout lives in theme-blueprint.css)
    ========================================================= */
 
 #resume-root {
@@ -16,77 +16,8 @@
   padding: 0 !important;
 }
 
-/* ── TWO-COLUMN BODY ────────────────────────────────────── */
-.resume-body {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  grid-template-rows: auto 1fr;
-  column-gap: var(--sp-lg);
-  align-items: start;
-}
-
-.resume-col-full {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
-.resume-col-main {
-  grid-column: 1;
-  min-width: 0;
-}
-
-.resume-col-side {
-  grid-column: 2;
-  min-width: 0;
-}
-
-.resume-col-side .skills-grid {
-  grid-template-columns: 1fr;
-}
-
-@media (max-width: 900px) {
-  .resume-body {
-    display: flex;
-    flex-direction: column;
-  }
-}
-
-/* ── RESPONSIVE BREAKPOINTS ─────────────────────────────── */
 @media (max-width: 768px) {
-  #resume-root {
+  #resume-root:not(.full-width) {
     padding: 0 var(--sp-md) var(--sp-2xl);
-  }
-
-  .section-card {
-    padding: var(--sp-lg);
-  }
-
-  .timeline-item {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .timeline-dot,
-  .timeline-connector {
-    display: none;
-  }
-
-  .timeline-header {
-    flex-direction: column;
-  }
-
-  .education-item {
-    flex-direction: column;
-    gap: var(--sp-xs);
-  }
-}
-
-@media (max-width: 480px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
   }
 }

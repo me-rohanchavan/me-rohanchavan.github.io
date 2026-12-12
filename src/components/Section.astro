@@ -2,19 +2,18 @@
 interface Props {
   id: string;
   title: string;
-  icon?: any;
+  num?: string;
 }
 
-const { id, title } = Astro.props;
+const { id, title, num } = Astro.props;
 ---
 
-<section id={id}>
-  <div class="section-card">
-    <h2 class="section-title">
-      <slot name="icon" />
-      {title}
-      <span class="section-title__bar"></span>
-    </h2>
+<section id={id} class="bp-section">
+  <h2 class="bp-section__head">
+    {num && <span class="bp-section__num">{num}</span>}
+    <span class="bp-section__title">{title}</span>
+  </h2>
+  <div class="bp-section__body">
     <slot />
   </div>
 </section>

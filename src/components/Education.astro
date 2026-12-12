@@ -8,23 +8,17 @@ interface Props {
 const { education } = Astro.props;
 ---
 
-<div class="education-list">
-  {
-    education.map((e) => (
-      <div class="education-item reveal">
-        <div>
-          <div class="education-institution">{e.institution}</div>
-          <div class="education-degree">{e.degree}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0">
-          {e.grade && <div class="education-grade">{e.grade}</div>}
-          {(e.from || e.to) && (
-            <div class="education-years">
-              {[e.from, e.to].filter(Boolean).join(" – ")}
-            </div>
-          )}
-        </div>
+<div class="bp-ledger">
+  {education.map((e) => (
+    <div class="bp-ledger__row">
+      <p class="bp-row__when">{[e.from, e.to].filter(Boolean).join(" — ")}</p>
+      <div class="bp-row__body">
+        <h3 class="bp-ledger__title">{e.institution}</h3>
+        <p class="bp-row__sub">
+          {[e.degree, e.location].filter(Boolean).join(" · ")}
+          {e.grade != null && <> · {e.grade}</>}
+        </p>
       </div>
-    ))
-  }
+    </div>
+  ))}
 </div>

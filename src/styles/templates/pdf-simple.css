@@ -2,6 +2,22 @@
    templates/pdf-simple.css — Simple ATS PDF Print Template Styles
    ========================================================= */
 
+/* Education rows (moved here from the old web education-certs.css) */
+.education-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .education-item {
+    flex-direction: column;
+    gap: var(--sp-xs);
+  }
+}
+
 #simple-resume-pdf {
   width: 210mm !important;
   padding: 14mm 16mm !important; /* Standard ATS margin */

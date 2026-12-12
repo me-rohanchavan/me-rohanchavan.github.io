@@ -1,232 +1,319 @@
 ---
-import type { HeaderData, LanguageData, ExperienceData } from "../utils/schema";
-import { splitSeparators } from "../utils/common";
+import type { HeaderData, WebData } from "../utils/schema";
+import { splitSeparators, buildDownloadFilename } from "../utils/common";
+
+export interface NavSection {
+  id: string;
+  num: string;
+  title: string;
+}
 
 interface Props {
   header: HeaderData;
-  languages?: LanguageData[];
-  currentJob?: ExperienceData;
-  yearsOfExperience?: number;
-  experienceMonths?: number;
+  web?: WebData;
+  summary?: string;
+  sections: NavSection[];
 }
 
-const { header, languages, currentJob, yearsOfExperience, experienceMonths } = Astro.props;
+const { header, web, summary, sections } = Astro.props;
 
-// "N+ Years" from a year up, "N Months" below that, hidden when none.
-const months = experienceMonths ?? (yearsOfExperience ?? 0) * 12;
-const years = Math.floor(months / 12);
-const experienceLabel =
-  years >= 1
-    ? `${years}+ ${years === 1 ? "Year" : "Years"} Experience`
-    : months >= 1
-      ? `${months} ${months === 1 ? "Month" : "Months"} Experience`
-      : "";
 const displayName = header.fullName || header.name || "Your Name";
 const nameParts = displayName.split(" ");
-const lastName = nameParts.pop();
+const lastName = nameParts.length > 1 ? nameParts.pop() : "";
 const firstName = nameParts.join(" ");
+const initials = displayName
+  .split(/\s+/)
+  .map((w) => w[0])
+  .join("")
+  .toUpperCase();
 
-const githubHandle = header.github
-  ? "@" + header.github.replace("https://github.com/", "")
-  : "";
-const websiteDisplay = header.website
-  ? header.website.replace("https://", "")
-  : "";
+const eyebrow = [header.title, web?.location].filter(Boolean).join(" — ");
+const intro = web?.intro || summary;
+const titleBlock = web?.titleBlock ?? [];
+// Pairs side by side; an odd last cell spans the full width.
+const blockRows: (typeof titleBlock)[] = [];
+for (let i = 0; i < titleBlock.length; i += 2) blockRows.push(titleBlock.slice(i, i + 2));
+
+const downloads = [
+  { id: "dl-2col", label: "Professional PDF", file: buildDownloadFilename(header.name, "Professional", "pdf") },
+  { id: "dl-exec-pdf", label: "Simple PDF (ATS)", file: buildDownloadFilename(header.name, "Simple", "pdf") },
+  { id: "dl-exec-docx", label: "Simple DOCX", file: buildDownloadFilename(header.name, "Simple", "docx") },
+];
 ---
 
-<header class="hero">
-  <div class="hero__inner">
-    {
-      header.image && (
-        <div class="hero__photo">
-          <img src={header.image} alt={header.fullName || header.name} />
+<nav class="bp-nav" id="bp-nav" aria-label="Sections">
+  <div class="bp-nav__inner">
+    <a class="bp-nav__mark" href="#top">{initials} / DWG-001</a>
+    <div class="bp-nav__right">
+      <button class="bp-nav__menu" id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line class="bp-nav__bar1" x1="4" y1="7" x2="20" y2="7" /><line class="bp-nav__bar2" x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <span>MENU</span>
+      </button>
+      <div class="bp-nav__links" id="nav-links">
+        {sections.map((s) => (
+          <a href={`#${s.id}`} data-nav={s.id}><span class="bp-nav__num">{s.num}</span> {s.title.toUpperCase()}</a>
+        ))}
+      </div>
+      <button class="bp-nav__theme" id="btn-theme" type="button" aria-label="Switch to dark theme">
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+          <circle cx="12" cy="12" r="4.5" /><line x1="12" y1="1.5" x2="12" y2="3.5" /><line x1="12" y1="20.5" x2="12" y2="22.5" />
+          <line x1="4.6" y1="4.6" x2="6" y2="6" /><line x1="18" y1="18" x2="19.4" y2="19.4" />
+          <line x1="1.5" y1="12" x2="3.5" y2="12" /><line x1="20.5" y1="12" x2="22.5" y2="12" />
+          <line x1="4.6" y1="19.4" x2="6" y2="18" /><line x1="18" y1="6" x2="19.4" y2="4.6" />
+        </svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="bp-header bp-grid" id="top">
+  <div class="bp-hero">
+    <div class="bp-hero__main">
+      {eyebrow && <p class="bp-hero__eyebrow"><span aria-hidden="true">⌀ </span>{eyebrow.toUpperCase()}</p>}
+      <h1 class="bp-hero__name">{firstName}{lastName && <><br />{lastName}</>}</h1>
+
+      {header.tagline && (
+        <p class="bp-dim">
+          <span class="bp-dim__end" aria-hidden="true"></span>
+          <span class="bp-dim__line" aria-hidden="true"></span>
+          <span class="bp-dim__text">
+            {splitSeparators(header.tagline.toUpperCase()).map((p) =>
+              p.sep ? <span class="bp-dim__sep">{p.text}</span> : p.text,
+            )}
+          </span>
+          <span class="bp-dim__line" aria-hidden="true"></span>
+          <span class="bp-dim__end" aria-hidden="true"></span>
+        </p>
+      )}
+
+      {intro && <p class="bp-hero__intro">{intro}</p>}
+
+      <div class="bp-hero__actions">
+        <div class="bp-dl" id="download-group">
+          <button class="bp-btn bp-btn--solid" id="btn-download" type="button" aria-expanded="false" aria-controls="download-options">
+            Download CV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+          </button>
+          <div class="bp-dl__menu" id="download-options" hidden>
+            {downloads.map((d) => (
+              <button class="bp-dl__item" id={d.id} type="button" data-filename={d.file}>{d.label}</button>
+            ))}
+          </div>
         </div>
-      )
-    }
+        {header.email && <a class="bp-btn bp-btn--line hero__link" href={`mailto:${header.email}`}>Get in touch</a>}
+      </div>
 
-    <div class="hero__content">
-      {header.title && <p class="hero__eyebrow">{header.title}</p>}
-
-      <h1 class="hero__name">{firstName} <span>{lastName}</span></h1>
-
-      {
-        header.tagline && (
-          <p class="hero__tagline">
-            <span class="hero__dim-end" aria-hidden="true" />
-            <span class="hero__dim-line" aria-hidden="true" />
-            <span class="hero__tagline-text">
-              {splitSeparators(header.tagline).map((p) =>
-                p.sep ? <span class="hero__sep">{p.text}</span> : p.text,
-              )}
-            </span>
-            <span class="hero__dim-line" aria-hidden="true" />
-            <span class="hero__dim-end" aria-hidden="true" />
-          </p>
-        )
-      }
-
-      <div class="hero__links">
-        {
-          header.email && (
-            <div class="hero__link-wrapper">
-              <a href={`mailto:${header.email}`} class="hero__link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                {header.email}
-              </a>
-              <button class="copy-btn" data-copy={header.email} title="Copy email address" aria-label="Copy email address">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      {(header.email || header.phone || header.linkedin || header.github || header.website) && (
+        <ul class="bp-contact">
+          {header.email && (
+            <li>
+              <a class="hero__link" href={`mailto:${header.email}`}>{header.email}</a>
+              <button class="copy-btn" type="button" data-copy={header.email} aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
               </button>
-            </div>
-          )
-        }
-        {
-          githubHandle && (
-            <a href={header.github} class="hero__link" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-              </svg>
-              {githubHandle}
-            </a>
-          )
-        }
-        {
-          header.linkedin && (
-            <a href={header.linkedin} class="hero__link" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn
-            </a>
-          )
-        }
-        {
-          websiteDisplay && (
-            <a href={header.website} class="hero__link" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              {websiteDisplay}
-            </a>
-          )
-        }
-        {
-          header.credly && (
-            <a href={header.credly} class="hero__link" target="_blank" rel="noopener noreferrer" title="View Verified Badges on Credly">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="6" />
-                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-              </svg>
-              Credly
-            </a>
-          )
-        }
-      </div>
-
-      <div class="hero__meta">
-        {
-          experienceLabel && (
-            <span class="hero__meta-item" title="Professional experience">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              {experienceLabel}
-            </span>
-          )
-        }
-        {
-          header.location && (
-            <span class="hero__meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              {header.location}
-            </span>
-          )
-        }
-        {
-          languages && languages.length > 0 && (
-            <span class="hero__meta-item">
-              {languages.map((l) => l.name).join(" · ")}
-            </span>
-          )
-        }
-      </div>
+            </li>
+          )}
+          {header.phone && header.phone.split("|").map((n) => (
+            <li><a class="hero__link" href={`tel:${n.replace(/[^\d+]/g, "")}`}>{n.trim()}</a></li>
+          ))}
+          {header.linkedin && <li><a class="hero__link" href={header.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+          {header.github && <li><a class="hero__link" href={header.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>}
+          {header.website && <li><a class="hero__link" href={header.website} target="_blank" rel="noopener noreferrer">{header.website.replace(/^https?:\/\//, "")}</a></li>}
+        </ul>
+      )}
     </div>
+
+    {titleBlock.length > 0 && (
+      <dl class="bp-titleblock" aria-label="Title block">
+        {blockRows.map((row) => (
+          <div class="bp-titleblock__row">
+            {row.map((c) => (
+              <div class="bp-titleblock__cell">
+                <dt>{c.label.toUpperCase()}</dt>
+                <dd>{c.value.toUpperCase()}</dd>
+              </div>
+            ))}
+          </div>
+        ))}
+      </dl>
+    )}
   </div>
 </header>
 
-<style>
-  .hero__link-wrapper {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
-</style>
-
 <script>
-  // Typewriter effect (skips when user prefers reduced motion)
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const twEls = document.querySelectorAll(".hero__typewriter");
+  const track = (event: string, props?: Record<string, unknown>) =>
+    (window as any).posthog?.capture(event, props);
 
-  twEls.forEach((el: any) => {
-    const text = el.dataset.text;
-    if (!text) return;
-    if (prefersReduced) {
-      el.textContent = text;
-      el.style.borderColor = "transparent";
-      return;
-    }
-    el.textContent = "";
-    let i = 0;
-    const speed = 40;
-    const iv = setInterval(() => {
-      el.textContent += text[i++];
-      if (i >= text.length) {
-        clearInterval(iv);
-        setTimeout(() => { el.style.borderColor = "transparent"; }, 1200);
-      }
-    }, speed);
-  });
-
-  // Copy to clipboard handler
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
+  // ── Copy email ──
+  document.querySelectorAll<HTMLElement>(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async (e) => {
       e.preventDefault();
-      e.stopPropagation();
-      const val = (btn as HTMLElement).dataset.copy;
+      const val = btn.dataset.copy;
       if (!val) return;
       try {
         await navigator.clipboard.writeText(val);
         (window as any).showToast?.(`Copied to clipboard: ${val}`);
-        (window as any).posthog?.capture("contact_copied", { value: val });
+        track("contact_copied", { value: val });
       } catch (err) {
         console.error("Copy failed", err);
       }
     });
   });
 
-  // Track contact link clicks
-  document.querySelectorAll(".hero__links a.hero__link").forEach((link) => {
+  // ── Contact link clicks ──
+  document.querySelectorAll<HTMLAnchorElement>("a.hero__link").forEach((link) => {
     link.addEventListener("click", () => {
-      const href = (link as HTMLAnchorElement).href;
-      const type = href.startsWith("mailto:")
-        ? "email"
-        : href.startsWith("tel:")
-          ? "phone"
-          : "social";
-      (window as any).posthog?.capture("contact_link_clicked", { type, href });
+      const href = link.href;
+      const type = href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : "social";
+      track("contact_link_clicked", { type, href });
     });
   });
+
+  // ── Download menu ──
+  const btn = document.getElementById("btn-download");
+  const menu = document.getElementById("download-options");
+  const setOpen = (open: boolean) => {
+    if (!btn || !menu) return;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = menu?.hidden ?? false;
+    setOpen(open);
+    if (open) track("download_menu_opened");
+  });
+  document.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) {
+      setOpen(false);
+      btn?.focus();
+    }
+  });
+
+  const handleDownload = async (filename: string, path: string, formatName: string, downloadName: string) => {
+    track("resume_downloaded", { format: formatName, filename });
+    setOpen(false);
+
+    const host = window.location.hostname;
+    const isProd = host !== "localhost" && !host.includes("127.0.0.1");
+
+    if (!isProd) {
+      // Dev: generated files don't exist yet — print the template page instead.
+      if (filename.endsWith(".docx")) {
+        const link = document.createElement("a");
+        link.href = path;
+        link.download = downloadName;
+        link.click();
+        return;
+      }
+      if (window.location.pathname !== path) {
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText = "visibility:hidden;position:fixed;width:0;height:0";
+        iframe.src = path;
+        document.body.appendChild(iframe);
+        iframe.onload = () => {
+          setTimeout(() => {
+            iframe.contentWindow?.focus();
+            iframe.contentWindow?.print();
+            setTimeout(() => iframe.remove(), 1000);
+          }, 500);
+        };
+      } else {
+        window.print();
+      }
+      return;
+    }
+
+    try {
+      const response = await fetch(`/${filename}`, { method: "HEAD" });
+      if (!response.ok) throw new Error(String(response.status));
+      const link = document.createElement("a");
+      link.href = `/${filename}`;
+      link.download = downloadName;
+      link.click();
+    } catch {
+      window.location.href = path;
+    }
+  };
+
+  const bind = (id: string, file: string, path: string, format: string, fallback: string) => {
+    const el = document.getElementById(id);
+    el?.addEventListener("click", () => handleDownload(file, path, format, el.dataset.filename || fallback));
+  };
+  bind("dl-2col", "resume.pdf", "/", "Professional 2-Column", "Resume_Professional.pdf");
+  bind("dl-exec-pdf", "resume-simple.pdf", "/simple", "Executive PDF", "Resume_Simple.pdf");
+  bind("dl-exec-docx", "resume-simple.docx", "/download-simple-docx", "Executive DOCX", "Resume_Simple.docx");
+
+  // ── Sticky nav: solid once scrolled ──
+  const nav = document.getElementById("bp-nav");
+  const onScroll = () => nav?.classList.toggle("is-stuck", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ── Mobile menu ──
+  const menuBtn = document.getElementById("nav-menu-btn");
+  const setMenu = (open: boolean) => {
+    nav?.classList.toggle("is-open", open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+  };
+  menuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setMenu(!nav?.classList.contains("is-open"));
+  });
+  document.querySelectorAll("#nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", (e) => {
+    if (nav && !nav.contains(e.target as Node)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav?.classList.contains("is-open")) {
+      setMenu(false);
+      menuBtn?.focus();
+    }
+  });
+  window.matchMedia("(min-width: 981px)").addEventListener("change", (m) => m.matches && setMenu(false));
+
+  // ── Highlight the section in view ──
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => links.set(a.dataset.nav!, a));
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute("aria-current"));
+        links.get(en.target.id)?.setAttribute("aria-current", "true");
+      });
+    },
+    { rootMargin: "-30% 0px -60% 0px" },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  // ── Theme toggle ──
+  const themeBtn = document.getElementById("btn-theme");
+  const sun = document.getElementById("icon-sun");
+  const moon = document.getElementById("icon-moon");
+  const syncTheme = (theme: string) => {
+    if (sun) sun.style.display = theme === "dark" ? "block" : "none";
+    if (moon) moon.style.display = theme === "dark" ? "none" : "block";
+    themeBtn?.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  };
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("resume-theme", next);
+    syncTheme(next);
+    track("theme_toggled", { theme: next });
+  });
+  syncTheme(document.documentElement.dataset.theme || "light");
 </script>

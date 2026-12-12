@@ -45,6 +45,20 @@ header:
   email: "chavanrohan345@gmail.com"
   phone: "+44 7353 844847 | +91 8779642860"
 
+# Web page only (not used in the PDFs or DOCX). Each part is optional.
+web:
+  location: "Manchester, UK"
+  # Short intro under the name (falls back to summary)
+  intro: "Postgraduate Diploma in Mechanical Engineering Design, University of Manchester. Vehicle dynamics, FEA, HVAC cooling-load assessment and CAD — with published research on low-energy office cooling."
+  # Title-block card in the page header (label → value)
+  titleBlock:
+    - label: "Status"
+      value: "Open to roles"
+    - label: "Right to work"
+      value: "UK"
+    - label: "Title"
+      value: "Graduate / Junior Mechanical Engineer"
+
 summary: |
   Mechanical engineering graduate holding a Postgraduate Diploma in Mechanical Engineering Design, with professional experience in precision 3D digital design. Proven project background spanning vehicle dynamics, regenerative dampers, structural analysis, HVAC cooling-load assessment, and sensor-based mechanisms. Skilled in ANSYS Workbench, MATLAB/Simulink, and CAD, backed by published research on low-energy office cooling. Seeking graduate and junior mechanical engineering roles in analysis, development, and engineering projects.
 
@@ -75,16 +89,19 @@ projects:
   - group: "Engineering Projects"
     items:
       - name: "Smart Energy Harvesting Suspensions for Vehicles"
+        metric: "13.80 mm → ~5.0 mm | working space"
         institution: "University of Manchester"
         duration: "PG Dissertation"
         tech: ["MATLAB", "Simulink", "Bouc-Wen Model", "MR Dampers", "Vehicle Dynamics"]
         description: "Developed a MATLAB/Simulink quarter-car model comparing passive, magnetorheological (MR) and regenerative MR suspensions, with a nonlinear modified Bouc-Wen damper coupled to a regenerative electrical circuit. Assessed body acceleration, suspension working space, dynamic tyre load and harvested energy across 5 mm and 10 mm bump inputs, reducing maximum suspension working space from 13.80 mm to ~5.0 mm under a 10 mm bump and quantifying theoretical energy generation (0.01599 J) alongside ride-comfort trade-offs."
       - name: "Low Energy Cooling Technique for Office Space in Mumbai"
+        metric: "−25.52% | heat load"
         institution: "Co-authored Research Paper · IJNRD Vol. 9, Issue 5 (May 2024) · Ref: IJNRD2405048"
         duration: "Published Research"
         tech: ["Revit", "Cooling-Load Calculation", "VRF Systems", "Passive Cooling"]
         description: "Evaluated thermal performance of a commercial office baseline against a Variable Refrigerant Flow (VRF) system combined with passive cooling measures, using Revit-based building simulation to test reflective window films, roller blinds and insulated partitions. Reduced the calculated cooling requirement from 16.22 to 12.08 tons (a 25.52% reduction in heat load) and demonstrated a 20.95% reduction in life-cycle running costs with an estimated six-year capital payback."
       - name: "Automated Domestic Flood Barrier"
+        metric: "FEA · GA drawings | factor of safety"
         institution: "University of Manchester"
         duration: "Group Design Project"
         tech: ["FEA", "GA Drawings", "Hydrostatic Analysis", "Sensors"]

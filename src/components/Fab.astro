@@ -1,309 +1,72 @@
 ---
-import { resumeData as data } from "../../packages/resume-core/data";
-import { buildDownloadFilename } from "../../packages/resume-core/common";
-
-const filename2Col = buildDownloadFilename(data.header.name, "Professional", "pdf");
-const filenameExecPdf = buildDownloadFilename(data.header.name, "Simple", "pdf");
-const filenameExecDocx = buildDownloadFilename(data.header.name, "Simple", "docx");
+// Floating light/dark toggle. Downloads live in the page header (Hero.astro).
 ---
 
-<div class="fab-menu" id="fab-menu">
-  <!-- Download Group -->
-  <div class="download-group" id="download-group">
-    <div class="download-options">
-      <!-- 2 Column PDF -->
-      <button class="download-item" id="dl-2col" data-filename={filename2Col}>
-        <span class="item-label">2 Column Layout</span>
-        <div class="item-icon pdf-pro">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>
-          </svg>
-        </div>
-      </button>
-
-      <!-- Executive PDF -->
-      <button class="download-item" id="dl-exec-pdf" data-filename={filenameExecPdf}>
-        <span class="item-label">Executive Format</span>
-        <div class="item-icon pdf-simple">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="15" y1="18" y2="18"/>
-          </svg>
-        </div>
-      </button>
-
-      <!-- Executive DOCX -->
-      <button class="download-item" id="dl-exec-docx" data-filename={filenameExecDocx}>
-        <span class="item-label">Executive DOCX</span>
-        <div class="item-icon docx">DOC</div>
-      </button>
-    </div>
-
-    <!-- Main FAB -->
-    <button class="fab fab--main" id="btn-main" title="Download Resume" aria-label="Download Resume">
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-dl" viewBox="0 0 24 24" fill="none" 
-           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-close" viewBox="0 0 24 24" fill="none" 
-           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Theme Toggle -->
-  <button class="fab fab--theme" id="btn-theme" title="Toggle theme" aria-label="Toggle theme">
-    <svg id="icon-sun" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-    </svg>
-    <svg id="icon-moon" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-    </svg>
-  </button>
-</div>
+<button class="fab fab--theme" id="btn-theme" type="button" aria-label="Switch to dark theme">
+  <svg id="icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+  <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+</button>
 
 <style>
-  .fab-menu {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1rem;
-    z-index: 1000;
-  }
-
   .fab {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1000;
+    width: 2.75rem;
+    height: 2.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--clr-surface);
-    color: var(--clr-text);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    border: 1px solid var(--clr-border);
+    color: var(--clr-line);
+    border: 1.5px solid var(--clr-line);
+    border-radius: 2px;
+    cursor: pointer;
   }
-
-  .fab--main {
-    background: var(--clr-line) !important;
-    color: var(--clr-bg) !important;
-    border: none;
-  }
-
   .fab:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-  }
-
-  .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  /* Download Group */
-  .download-group {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  .download-options {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    position: absolute;
-    bottom: calc(100% + 0.75rem);
-    right: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px) scale(0.9);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .download-group.open .download-options {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-  }
-
-  .download-item {
-    background: var(--clr-surface);
-    border: 1px solid var(--clr-border);
-    padding: 0.5rem;
-    border-radius: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-    padding-left: 1.25rem;
-    color: var(--clr-text);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    max-width: calc(100vw - 5rem);
-  }
-
-  .download-item:hover {
     background: var(--clr-surface-2);
-    border-color: var(--clr-accent);
-    transform: translateX(-5px);
   }
-
-  .item-label {
-    font-size: 0.9rem;
-    font-weight: 700;
+  .fab:focus-visible {
+    outline: 2px solid var(--clr-line);
+    outline-offset: 3px;
   }
-
-  .item-icon {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: #fff;
-    flex-shrink: 0;
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
   }
-
-  .item-icon svg {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .pdf-pro { background: #0b3a6e; }
-  .pdf-simple { background: #374151; }
-  .docx { background: #1f5a9e; }
-
   @media print {
-    .fab-menu { display: none !important; }
+    .fab { display: none !important; }
   }
 </style>
 
 <script>
-  const btnMain = document.getElementById('btn-main');
-  const group = document.getElementById('download-group');
-  const iconDl = btnMain?.querySelector('.icon-dl') as HTMLElement;
-  const iconClose = btnMain?.querySelector('.icon-close') as HTMLElement;
+  const btn = document.getElementById("btn-theme");
+  const sun = document.getElementById("icon-sun");
+  const moon = document.getElementById("icon-moon");
 
-  const dl2Col = document.getElementById('dl-2col');
-  const dlExecPdf = document.getElementById('dl-exec-pdf');
-  const dlExecDocx = document.getElementById('dl-exec-docx');
-  const btnTheme = document.getElementById('btn-theme');
-  const iconSun = document.getElementById('icon-sun');
-  const iconMoon = document.getElementById('icon-moon');
-
-  // Toggle Menu
-  btnMain?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = group?.classList.toggle('open');
-    if (iconDl && iconClose) {
-      iconDl.style.display = isOpen ? 'none' : 'block';
-      iconClose.style.display = isOpen ? 'block' : 'none';
-    }
-    if (isOpen) {
-      (window as any).posthog?.capture('download_menu_opened');
-    }
-  });
-
-  document.addEventListener('click', () => {
-    group?.classList.remove('open');
-    if (iconDl && iconClose) {
-      iconDl.style.display = 'block';
-      iconClose.style.display = 'none';
-    }
-  });
-
-  const handleDownload = async (filename: string, path: string, formatName: string, downloadName: string) => {
-    // Track download event
-    if (typeof window !== 'undefined' && (window as any).posthog) {
-      (window as any).posthog.capture('resume_downloaded', {
-        format: formatName,
-        filename: filename
-      });
-    }
-
-    const isProd = window.location.hostname !== 'localhost' && !window.location.hostname.includes('127.0.0.1');
-
-    if (!isProd) {
-      if (filename.endsWith('.docx')) {
-        const link = document.createElement('a');
-        link.href = path;
-        link.download = downloadName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        return;
-      }
-
-      if (window.location.pathname !== path) {
-        const iframe = document.createElement('iframe');
-        iframe.style.visibility = 'hidden';
-        iframe.style.position = 'fixed';
-        iframe.style.width = '0';
-        iframe.style.height = '0';
-        iframe.src = path;
-        document.body.appendChild(iframe);
-        iframe.onload = () => {
-          setTimeout(() => {
-            iframe.contentWindow?.focus();
-            iframe.contentWindow?.print();
-            setTimeout(() => document.body.removeChild(iframe), 1000);
-          }, 500);
-        };
-      } else {
-        window.print();
-      }
-      return;
-    }
-
-    try {
-      const response = await fetch(`/${filename}`);
-      if (response.ok) {
-        const link = document.createElement('a');
-        link.href = `/${filename}`;
-        link.download = downloadName;
-        link.click();
-      } else {
-        window.location.href = path;
-      }
-    } catch (e) {
-      window.location.href = path;
-    }
+  const sync = (theme: string) => {
+    if (sun) sun.style.display = theme === "dark" ? "block" : "none";
+    if (moon) moon.style.display = theme === "dark" ? "none" : "block";
+    btn?.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   };
 
-  dl2Col?.addEventListener('click', () => handleDownload('resume.pdf', '/', 'Professional 2-Column', dl2Col.dataset.filename || 'Resume_Professional.pdf'));
-  dlExecPdf?.addEventListener('click', () => handleDownload('resume-simple.pdf', '/simple', 'Executive PDF', dlExecPdf.dataset.filename || 'Resume_Simple.pdf'));
-  dlExecDocx?.addEventListener('click', () => handleDownload('resume-simple.docx', '/download-simple-docx', 'Executive DOCX', dlExecDocx.dataset.filename || 'Resume_Simple.docx'));
-
-  const syncThemeIcon = (theme: string) => {
-    if (iconSun && iconMoon) {
-      iconSun.style.display = theme === 'dark' ? 'block' : 'none';
-      iconMoon.style.display = theme === 'light' ? 'block' : 'none';
-    }
-  };
-
-  btnTheme?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  btn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('resume-theme', next);
-    syncThemeIcon(next);
-    (window as any).posthog?.capture('theme_toggled', { theme: next });
+    localStorage.setItem("resume-theme", next);
+    sync(next);
+    (window as any).posthog?.capture("theme_toggled", { theme: next });
   });
 
-  syncThemeIcon(document.documentElement.dataset.theme || 'dark');
+  sync(document.documentElement.dataset.theme || "light");
 </script>
