@@ -40,28 +40,56 @@ export function parseMonthYear(str?: string): Date {
   return new Date(y, m, 1);
 }
 
-export function calculateYearsOfExperience(
-  experience?: Array<{ from: string; to: string }>,
+const ONGOING = /present|current|now/i;
+
+/**
+ * Total months worked across all roles, counting each role from its start
+ * month to its end month (inclusive). Roles without an end date, or ending in
+ * "Present"/"Current"/"Now", run to the current month. Overlapping roles are
+ * merged so shared months are counted once.
+ */
+export function calculateMonthsOfExperience(
+  experience?: Array<{ from?: string; to?: string }>,
 ): number {
-  if (!experience || experience.length === 0) return 7;
+  if (!experience || experience.length === 0) return 0;
 
-  const startDates = experience
-    .map((e) => parseMonthYear(e.from))
-    .filter((d) => !isNaN(d.getTime()));
-
-  if (startDates.length === 0) return 7;
-
-  const earliest = new Date(Math.min(...startDates.map((d) => d.getTime())));
   const now = new Date();
+  const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+  const nowIndex = monthIndex(now);
 
-  const yearsDiff = now.getFullYear() - earliest.getFullYear();
-  const monthsDiff = now.getMonth() - earliest.getMonth();
+  const ranges = experience
+    .filter((e) => e?.from && /\d{4}/.test(e.from))
+    .map((e) => {
+      const start = monthIndex(parseMonthYear(e.from));
+      const end =
+        !e.to || ONGOING.test(e.to) || !/\d{4}/.test(e.to)
+          ? nowIndex
+          : monthIndex(parseMonthYear(e.to));
+      return [start, Math.min(Math.max(end, start), nowIndex)] as const;
+    })
+    .sort((x, y) => x[0] - y[0]);
 
-  let totalYears = yearsDiff;
-  if (monthsDiff < 0) {
-    totalYears -= 1;
+  let total = 0;
+  let curStart = -1;
+  let curEnd = -2;
+  for (const [start, end] of ranges) {
+    if (start > curEnd + 1) {
+      if (curStart >= 0) total += curEnd - curStart + 1;
+      curStart = start;
+      curEnd = end;
+    } else {
+      curEnd = Math.max(curEnd, end);
+    }
   }
-  return Math.max(1, totalYears);
+  if (curStart >= 0) total += curEnd - curStart + 1;
+  return total;
+}
+
+/** Whole years of experience (rounded down); 0 when under a year or none. */
+export function calculateYearsOfExperience(
+  experience?: Array<{ from?: string; to?: string }>,
+): number {
+  return Math.floor(calculateMonthsOfExperience(experience) / 12);
 }
 
 /**

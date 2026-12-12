@@ -2,16 +2,22 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 import { resumeSchema, type ResumeData } from "./schema";
-import { calculateYearsOfExperience, parseMonthYear } from "./common";
+import {
+  calculateMonthsOfExperience,
+  calculateYearsOfExperience,
+  parseMonthYear,
+} from "./common";
 
 const dataFilePath = path.join(process.cwd(), "src", "data", "resume.yaml");
 let fileContents = fs.readFileSync(dataFilePath, "utf8");
 
 // Initial parse to calculate years from experience entries
 const initialDoc = yaml.load(fileContents) as any;
-export const calculatedYears = calculateYearsOfExperience(
-  initialDoc?.experience?.filter((item: any) => item?.hide !== true),
+const visibleExperience = initialDoc?.experience?.filter(
+  (item: any) => item?.hide !== true,
 );
+export const calculatedMonths = calculateMonthsOfExperience(visibleExperience);
+export const calculatedYears = calculateYearsOfExperience(visibleExperience);
 
 // Replace {{years}} placeholders and fallback references dynamically
 fileContents = fileContents
@@ -21,6 +27,7 @@ fileContents = fileContents
 const parsedDoc = yaml.load(fileContents) as any;
 if (parsedDoc && typeof parsedDoc === "object") {
   parsedDoc.yearsOfExperience = calculatedYears;
+  parsedDoc.experienceMonths = calculatedMonths;
 
   // Filter out items and groups where hide === true
   if (Array.isArray(parsedDoc.education)) {

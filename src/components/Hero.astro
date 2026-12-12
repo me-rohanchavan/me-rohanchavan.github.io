@@ -7,9 +7,20 @@ interface Props {
   languages?: LanguageData[];
   currentJob?: ExperienceData;
   yearsOfExperience?: number;
+  experienceMonths?: number;
 }
 
-const { header, languages, currentJob, yearsOfExperience } = Astro.props;
+const { header, languages, currentJob, yearsOfExperience, experienceMonths } = Astro.props;
+
+// "N+ Years" from a year up, "N Months" below that, hidden when none.
+const months = experienceMonths ?? (yearsOfExperience ?? 0) * 12;
+const years = Math.floor(months / 12);
+const experienceLabel =
+  years >= 1
+    ? `${years}+ ${years === 1 ? "Year" : "Years"} Experience`
+    : months >= 1
+      ? `${months} ${months === 1 ? "Month" : "Months"} Experience`
+      : "";
 const displayName = header.fullName || header.name || "Your Name";
 const nameParts = displayName.split(" ");
 const lastName = nameParts.pop();
@@ -123,13 +134,13 @@ const websiteDisplay = header.website
 
       <div class="hero__meta">
         {
-          yearsOfExperience && (
-            <span class="hero__meta-item" title="Years of professional experience">
+          experienceLabel && (
+            <span class="hero__meta-item" title="Professional experience">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              {yearsOfExperience}+ Years Experience
+              {experienceLabel}
             </span>
           )
         }

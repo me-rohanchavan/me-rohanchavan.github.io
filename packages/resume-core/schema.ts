@@ -159,6 +159,7 @@ export const resumeSchema = z
     languages: z.array(languageSchema).optional(),
     writing: z.array(writingItemSchema).optional(),
     yearsOfExperience: z.number().optional(),
+    experienceMonths: z.number().optional(),
   })
   .passthrough(); // allows unknown keys to pass through for new dynamic sections
 
