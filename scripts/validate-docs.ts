@@ -1,8 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import yaml from "js-yaml";
 
 const DIST_DIR = path.resolve(process.cwd(), "dist");
+
+// Optional sections are only required in the PDFs when resume.yaml has them.
+const resumeData = yaml.load(
+  fs.readFileSync(path.resolve(process.cwd(), "src/data/resume.yaml"), "utf8"),
+) as { languages?: unknown[] } | undefined;
+const hasLanguages =
+  Array.isArray(resumeData?.languages) && resumeData.languages.length > 0;
 
 interface ValidationResult {
   file: string;
@@ -89,12 +97,16 @@ function validate() {
               name: "Contains Education",
               passed: textByPage.some((p) => p.includes("Education")),
             },
-            {
-              name: "Contains Languages",
-              passed: textByPage.some(
-                (p) => p.includes("Languages") && p.includes("English"),
-              ),
-            },
+            ...(hasLanguages
+              ? [
+                  {
+                    name: "Contains Languages",
+                    passed: textByPage.some(
+                      (p) => p.includes("Languages") && p.includes("English"),
+                    ),
+                  },
+                ]
+              : []),
             {
               name: "No orphan page (< 150 chars)",
               passed: textByPage.every((p) => p.length >= 150),
@@ -162,12 +174,16 @@ function validate() {
               name: "Contains Education",
               passed: textByPage.some((p) => p.includes("EDUCATION")),
             },
-            {
-              name: "Contains Languages",
-              passed: textByPage.some(
-                (p) => p.includes("LANGUAGES") && p.includes("English"),
-              ),
-            },
+            ...(hasLanguages
+              ? [
+                  {
+                    name: "Contains Languages",
+                    passed: textByPage.some(
+                      (p) => p.includes("LANGUAGES") && p.includes("English"),
+                    ),
+                  },
+                ]
+              : []),
             {
               name: "No orphan page (< 150 chars)",
               passed: textByPage.every((p) => p.length >= 150),
