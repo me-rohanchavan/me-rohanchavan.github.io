@@ -54,8 +54,8 @@ web:
   titleBlock:
     - label: "Status"
       value: "Open to roles"
-    - label: "Right to work"
-      value: "UK"
+    - label: "Availbility"
+      value: "Immediate"
     - label: "Title"
       value: "Graduate / Junior Mechanical Engineer"
 
